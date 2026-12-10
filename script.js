@@ -82,9 +82,33 @@ function checkEntry(entered) {
         bounce(0.6);
         return true;
     }
+
+    wrongAnswer();
     return false;
 }
 
+function wrongAnswer() {
+    // lock the input and stop any pending fade
+    answer.disabled = true;
+    answer.value = "";
+    clearTimeout(fadeTimer);
+
+    // reuse the ellipse text for the message
+    output.classList.remove("is-faded");
+    output.textContent = "Incorrect";
+
+    let count = 3;
+    setTimeout(function tick() {
+        if (count === 0) {
+            showNext();   // new number, locks input until it fades
+            bounce(0.6);
+            return;
+        }
+        output.textContent = count;
+        count--;
+        setTimeout(tick, 1000);
+    }, 1000);
+}
 answer.addEventListener("input", () => {
     // keep digits only
     answer.value = answer.value.replace(/\D/g, "");
