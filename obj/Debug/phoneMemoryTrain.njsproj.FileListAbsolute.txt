@@ -1,0 +1,3 @@
+C:\Users\Wills\source\repos\phoneMemoryTrain\phoneMemoryTrain\obj\Debug\phoneMemoryTrain.njsproj.AssemblyReference.cache
+C:\Users\Wills\source\repos\phoneMemoryTrain\phoneMemoryTrain\obj\Debug\phoneMemoryTrain.njsproj.CoreCompileInputs.cache
+C:\Users\Wills\source\repos\phoneMemoryTrain\phoneMemoryTrain\bin\Microsoft.NodejsTools.WebRole.dll

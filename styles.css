@@ -1,0 +1,48 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+}
+
+.ellipse {
+    width: 360px;
+    height: 360px;
+    background-color: #3498db;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: scale(0); /* script animates in */
+}
+
+#output {
+    color: white;
+    font-family: monospace;
+    font-size: 28px;
+    white-space: nowrap;
+    opacity: 1;
+    transition: opacity 0.6s ease;
+}
+
+    #output.is-faded {
+        opacity: 0;
+    }
+
+#output {
+    color: white;
+    font-family: monospace;
+    font-size: 28px;
+    white-space: nowrap;
+}
+
+#answer {
+    font-family: monospace;
+    font-size: 20px;
+    padding: 8px 12px;
+    text-align: center;
+    width: 220px;
+}
