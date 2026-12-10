@@ -1,5 +1,6 @@
 body {
     margin: 0;
+    background-color: black;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -17,6 +18,15 @@ body {
     align-items: center;
     justify-content: center;
     transform: scale(0); /* script animates in */
+}
+
+.score {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    color: white;
+    font-family: monospace;
+    font-size: 20px;
 }
 
 #output {

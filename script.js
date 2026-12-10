@@ -1,5 +1,11 @@
 const prefixes = ["021", "022", "027"];
+let score = 0;
 
+const scoreEl = document.querySelector(".score");
+
+function updateScore() {
+    scoreEl.textContent = "Score: " + score;
+}
 function randomInt(min, max) {
     return Math.floor(Math.random() * (max - min + 1)) + min;
 }
@@ -78,6 +84,8 @@ output.addEventListener("transitionend", (e) => {
 function checkEntry(entered) {
     if (entered === current) {
         answer.value = "";
+        score++;
+        updateScore();
         showNext();
         bounce(0.6);
         return true;
@@ -88,12 +96,14 @@ function checkEntry(entered) {
 }
 
 function wrongAnswer() {
-    // lock the input and stop any pending fade
+    score = 0;
+    updateScore();
+    // lock  input and stop any pending fade
     answer.disabled = true;
     answer.value = "";
     clearTimeout(fadeTimer);
 
-    // reuse the ellipse text for the message
+    // reuse ellipse text for the message
     output.classList.remove("is-faded");
     output.textContent = "Incorrect";
 
@@ -118,5 +128,6 @@ answer.addEventListener("input", () => {
     }
 });
 
+updateScore();
 showNext();
 bounce(0);
