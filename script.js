@@ -55,13 +55,24 @@ function showNext() {
     current = phoneNumber();
     output.textContent = current;
 
-    // show the digits, then fade them out after 5 seconds
+    // lock input until the digits have faded
+    answer.disabled = true;
+    answer.value = "";
+
     output.classList.remove("is-faded");
     clearTimeout(fadeTimer);
     fadeTimer = setTimeout(() => {
         output.classList.add("is-faded");
     }, FADE_DELAY);
 }
+
+//unlock after fade-out complete
+output.addEventListener("transitionend", (e) => {
+    if (e.propertyName === "opacity" && output.classList.contains("is-faded")) {
+        answer.disabled = false;
+        answer.focus();
+    }
+});
 
 // check what was entered against the displayed number
 function checkEntry(entered) {
